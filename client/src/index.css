@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply transition-colors duration-200; }
+  body {
+    @apply bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-sans antialiased;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-slate-100 dark:bg-slate-800; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400 dark:bg-slate-500; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white/20 dark:border-slate-700/50 rounded-2xl shadow-lg;
+  }
+  .glass-card-hover {
+    @apply glass-card hover:shadow-xl hover:scale-[1.02] transition-all duration-300;
+  }
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600;
+  }
+  .gradient-hero {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 30%, #2563eb 70%, #1e3a8a 100%);
+  }
+  .gradient-hero-dark {
+    background: linear-gradient(135deg, #022c22 0%, #047857 30%, #1d4ed8 70%, #172554 100%);
+  }
+  .btn-primary {
+    @apply px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 bg-secondary-600 hover:bg-secondary-700 text-white font-semibold rounded-xl shadow-lg shadow-secondary-500/25 hover:shadow-secondary-500/40 transition-all duration-300 active:scale-95;
+  }
+  .btn-danger {
+    @apply px-6 py-3 bg-danger-600 hover:bg-danger-700 text-white font-semibold rounded-xl shadow-lg shadow-danger-500/25 hover:shadow-danger-500/40 transition-all duration-300 active:scale-95;
+  }
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-primary-500 text-primary-600 dark:text-primary-400 hover:bg-primary-500 hover:text-white font-semibold rounded-xl transition-all duration-300;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 placeholder:text-slate-400;
+  }
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+  .safe-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 font-semibold rounded-full text-sm;
+  }
+  .unsafe-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-danger-100 dark:bg-danger-900/30 text-danger-700 dark:text-danger-400 font-semibold rounded-full text-sm;
+  }
+  .pending-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 font-semibold rounded-full text-sm;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+}
+
+/* Floating particles animation for hero */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float 6s ease-in-out 3s infinite; }

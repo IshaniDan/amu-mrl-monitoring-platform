@@ -1,0 +1,16 @@
+{
+  "name": "amu-mrl-monitoring-platform",
+  "version": "1.0.0",
+  "description": "Monitoring of Antimicrobial Usage (AMU) and Maximum Residue Limits (MRL) in Livestock",
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "build:client": "cd client && npm run build",
+    "start": "cd server && node index.js",
+    "dev:server": "cd server && node index.js",
+    "dev:client": "cd client && npx vite --port 3000",
+    "seed": "cd server && node seed.js",
+    "render-build": "cd client && npm install && npm run build && cd ../server && npm install"
+  },
+  "keywords": ["AMU", "MRL", "livestock", "food-safety"],
+  "license": "MIT"
+}

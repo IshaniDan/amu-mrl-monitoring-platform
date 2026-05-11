@@ -4,8 +4,11 @@ const User = require('../models/User');
 const { protect } = require('../middleware/auth');
 const router = express.Router();
 
+// Safe JWT secret with fallback to prevent "secretOrPrivateKey must have a value" crash
+const JWT_SECRET = process.env.JWT_SECRET || 'amu_mrl_default_dev_secret_change_in_production';
+
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRE || '7d' });
+  return jwt.sign({ id }, JWT_SECRET, { expiresIn: process.env.JWT_EXPIRE || '7d' });
 };
 
 // POST /api/auth/register

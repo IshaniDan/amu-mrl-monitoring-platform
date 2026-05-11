@@ -5,6 +5,11 @@ const morgan = require('morgan');
 const path = require('path');
 const connectDB = require('./config/db');
 
+// Startup environment check
+if (!process.env.JWT_SECRET) {
+  console.warn('⚠️  WARNING: JWT_SECRET is not set in environment variables. Using default fallback. Set JWT_SECRET in Render dashboard or .env file for production security.');
+}
+
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const alertRoutes = require('./routes/alertRoutes');

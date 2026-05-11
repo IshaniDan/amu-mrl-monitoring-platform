@@ -175,6 +175,31 @@ ELSE → Status = "BLOCKED / UNSAFE" 🚫
      → Alert sent to authorities
 ```
 
+## 🚀 Render Deployment
+
+### Required Environment Variables
+
+Set these in your Render dashboard under **Environment → Environment Variables**:
+
+| Variable | Value | Required |
+|----------|-------|----------|
+| `MONGODB_URI` | Your MongoDB Atlas connection string | ✅ Yes |
+| `JWT_SECRET` | A strong random secret (e.g. `openssl rand -hex 32`) | ✅ Yes |
+| `JWT_EXPIRE` | `7d` | Optional (defaults to 7d) |
+| `NODE_ENV` | `production` | Optional |
+
+> ⚠️ **Important**: If `JWT_SECRET` is not set, authentication will use a fallback secret. Always set a unique, strong secret in production.
+
+### Deploy Steps
+
+1. Push code to GitHub
+2. Create a new **Web Service** on [Render](https://render.com)
+3. Connect your GitHub repository
+4. Set **Build Command**: `npm run render-build`
+5. Set **Start Command**: `npm start`
+6. Add the environment variables listed above
+7. Deploy
+
 ## 📜 License
 
 MIT License — Built for food safety and public health.
